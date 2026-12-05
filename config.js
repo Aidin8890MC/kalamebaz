@@ -1,2 +1,1 @@
-// آدرس و کلید عمومی (anon) پروژه‌ی Supabase را این‌جا بگذار
-window.KW_CONFIG={url:"https://supabase.com/dashboard/project/pjzrwxmyocqcwxfoqciu/settings/api-keys",key:"sb_publishable_BZv6A8NaBC2j2ZjAEU-exQ_nJKJhNAT"};
+window.KW_CONFIG={url:"https://pjzrwxmyocqcwxfoqciu.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBqenJ3eG15b2NxY3d4Zm9xY2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Njk0NzksImV4cCI6MjExMjA0NTQ3OX0.vpphhAivPcuySAAeNSkDafr4yHzIQt6dCSZVWXaZoAI"};
