@@ -78,6 +78,23 @@ select{padding:6px;border-radius:8px;background:rgba(255,255,255,.15);color:#fff
 select option{color:#000}
 .setrow{display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:14px}
 #game{position:relative}
+
+/* Competitive modes: uses the existing game's palette and fonts. */
+#raceLobby{overflow:auto;padding-bottom:24px;gap:14px}
+.race-intro,.race-shell{width:calc(100% - 28px);max-width:412px}
+.race-intro{padding:12px 4px 0}.race-kicker{color:var(--gold);font-size:12px;letter-spacing:.5px}.race-intro h2{font-size:28px;margin:8px 0}.race-intro p{font-size:13px;line-height:1.9;color:rgba(255,255,255,.74);margin:0}
+.race-tabs{display:flex;background:rgba(0,0,0,.18);padding:5px;border-radius:16px;gap:5px}.race-tab{flex:1;background:none;border:0;color:rgba(255,255,255,.7);padding:11px 8px;border-radius:12px;font:inherit;font-weight:bold;cursor:pointer}.race-tab.active{background:var(--tile);color:var(--tilefg);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.race-tiers{display:flex;flex-direction:column;gap:10px;margin:14px 0}.race-tier{width:100%;padding:14px;border-radius:18px;text-align:right;color:#fff;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font:inherit;display:flex;align-items:center;gap:12px;cursor:pointer}.race-tier.selected{border-color:var(--gold);background:rgba(255,200,61,.12);box-shadow:inset -3px 0 0 var(--gold)}.race-tier:disabled{opacity:.5;cursor:default}.tier-badge{flex-shrink:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border-radius:13px;font-weight:bold;color:var(--gold)}.tier-detail{flex:1;min-width:0}.tier-detail b{display:block;font-size:16px}.tier-detail small{display:block;line-height:1.8;font-size:11px;color:rgba(255,255,255,.7);margin-top:3px}.tier-mark{font-size:13px;color:var(--gold)}.tier-line{height:3px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}.tier-line i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.race-primary{width:100%;margin:0;padding:14px;font-size:16px;cursor:pointer}.race-primary:disabled{opacity:.6;cursor:wait}.race-note{font-size:11px;line-height:1.9;text-align:center;color:rgba(255,255,255,.65);margin:12px 4px 0}.race-error{line-height:1.8;font-size:13px;color:#ffe1bb;white-space:pre-line;min-height:0;margin:10px 0}.race-error:empty{display:none}
+.race-search{text-align:center;padding:28px 16px;background:rgba(255,255,255,.07);border-radius:22px;border:1px solid rgba(255,255,255,.1);margin-top:14px}.race-search h3{margin:14px 0 8px}.race-search p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.72)}.race-spinner{height:52px;width:52px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--gold);border-radius:50%;margin:auto;animation:race-spin 1s linear infinite}@keyframes race-spin{to{transform:rotate(360deg)}}
+#raceHud{display:none;width:100%;max-width:440px;padding:0 14px 6px}.race-score-row{display:flex;gap:10px}.race-player{flex:1;min-width:0;padding:10px 12px;border-radius:15px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1)}.race-player.self{border-color:rgba(255,200,61,.5)}.race-player-label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}.race-player-label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.race-player-label b{flex-shrink:0;font-size:14px;color:var(--gold);direction:ltr}.race-progress{height:5px;border-radius:4px;margin-top:9px;background:rgba(0,0,0,.2);overflow:hidden}.race-progress i{display:block;background:var(--gold);height:100%;width:0;transition:width .35s}.race-player:not(.self) .race-progress i{background:var(--ok)}
+#raceLive{font-size:11px;text-align:center;color:rgba(255,255,255,.75);min-height:22px;padding-top:8px;line-height:1.7}#raceGate{display:none;position:absolute;inset:0;background:rgba(20,10,38,.85);backdrop-filter:blur(5px);z-index:3;align-items:center;justify-content:center;flex-direction:column;padding:25px;text-align:center;border-radius:22px}#raceGate strong{font-size:50px;color:var(--gold)}#raceGate p{line-height:1.9;font-size:13px;max-width:300px}#raceGate small{font-size:11px;color:rgba(255,255,255,.65)}.race-gate-leave{margin-top:16px!important;font-size:13px!important}
+#raceResult .box{max-width:370px}#raceOutcome{font-size:42px;font-weight:bold;color:var(--gold);margin:4px 0 12px}#raceResultTitle{font-size:21px}#raceResultText{font-size:13px;line-height:1.9;color:rgba(255,255,255,.82)}#raceUnlock{color:var(--gold);font-weight:bold;font-size:13px;margin-top:10px}#raceAnswers{font-size:12px;line-height:2;color:rgba(255,255,255,.7);max-height:100px;overflow:auto;margin:12px 0 0}.race-result-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}.race-result-actions .btn{font-size:14px}
+#raceLeave .box p{line-height:1.9;font-size:13px;color:rgba(255,255,255,.8)}.race-inline-btn{background:none;border:0;color:var(--gold);font:inherit;font-size:12px;padding:10px;cursor:pointer}.race-hidden{display:none!important}body.race-playing #game .tools .tool:not(:first-child){display:none}body.race-playing #board{padding-top:14px}body.race-playing #wheelwrap{flex-shrink:0}body.race-playing #game>.bar .pill{font-size:11px}body.race-playing #game>.bar .pill .coinic{display:none}body.race-playing #game>.bar .title{font-size:17px}
+body.race-playing.race-cheat #game .tools .tool:nth-child(2){display:flex}
+@media(max-height:700px){body.race-playing #wheelwrap{width:240px;height:240px;margin:0}body.race-playing #wheelwrap .l{width:48px;height:48px;font-size:24px;transform-origin:top left}body.race-playing #raceHud{padding-bottom:0}.race-player{padding:7px 10px}body.race-playing #cur{height:35px}body.race-playing .tools{margin:2px 0 7px}body.race-playing #game>.bar{padding-top:6px;padding-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.race-spinner{animation-duration:2s}.race-progress i,.tier-line i{transition:none}}
+
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -90,11 +107,14 @@ select option{color:#000}
 <input id="ap" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password">
 <div id="amsg" style="min-height:22px;font-size:13px"></div>
 <button class="btn" id="alogin">ورود</button><button class="btn g" id="areg">ساخت حساب</button>
+<div><button class="race-inline-btn" id="raceGuest">تمرین با ربات بدون ورود</button></div>
 </div></div>
 <div class="screen on" id="menu">
 <div class="logo">کلمه‌باز</div>
 <div class="mg">
 <button class="btn mbtn" id="mstart" style="grid-column:1/3">شروع</button>
+<button class="btn mbtn" id="monline">رقابت آنلاین</button>
+<button class="btn g mbtn" id="mbot">رقابت با ربات</button>
 <button class="btn g mbtn" id="mta">⏱ Time Attack</button>
 <button class="btn g mbtn" id="mdaily">📅 چالش روزانه</button>
 <button class="btn g mbtn" id="mboss">⚔️ باس‌ها</button>
@@ -114,6 +134,12 @@ select option{color:#000}
 
 <div class="screen" id="game">
 <div class="bar"><button class="round" id="back">➡</button><div class="title" id="lv"></div><div class="pill"><span class="coinic"></span><span class="cn"></span></div></div>
+<div id="raceHud" aria-live="polite">
+<div class="race-score-row">
+<div class="race-player self"><div class="race-player-label"><span id="raceMe">شما</span><b id="raceMeCount">۰ / ۴</b></div><div class="race-progress"><i id="raceMeBar"></i></div></div>
+<div class="race-player"><div class="race-player-label"><span id="raceThem">حریف</span><b id="raceThemCount">۰ / ۴</b></div><div class="race-progress"><i id="raceThemBar"></i></div></div>
+</div><div id="raceLive" role="status"></div></div>
+<div id="raceGate"><strong id="raceGateCount">آماده</strong><p id="raceGateText"></p><small id="raceGateNote"></small><button id="raceGateLeave" class="btn g race-gate-leave">برگشت</button></div>
 <div id="boss"><span id="be"></span><div style="flex:1"><div id="bn"></div><div class="hpb"><i id="bf"></i></div></div></div>
 <div id="board"></div>
 <div id="msg"></div>
@@ -146,6 +172,18 @@ select option{color:#000}
 <div id="cmsg" style="min-height:22px;font-size:13px"></div></div>
 <button class="btn g" id="snd" style="margin-bottom:10px"></button><br><button class="btn" id="apply">ثبت کد</button><button class="btn g" id="close">بستن</button>
 </div></div>
+
+<div class="screen" id="raceLobby">
+<div class="bar"><button class="round" id="raceLobbyBack" aria-label="برگشت">→</button><div class="title">میدان رقابت</div><div class="pill" style="font-size:11px">بدون تایمر</div></div>
+<div class="race-intro"><span class="race-kicker">کلمه‌باز / رقابت</span><h2>یک میدان، دو ذهن</h2><p>همان حروف، همان کلمات. آخرین کلمه را زودتر پیدا کن و برنده شو.</p></div>
+<div class="race-shell">
+<div class="race-tabs" role="tablist" aria-label="نوع رقابت"><button class="race-tab active" id="raceOnlineTab" role="tab" aria-selected="true">بازیکن آنلاین</button><button class="race-tab" id="raceBotTab" role="tab" aria-selected="false">رقابت با ربات</button></div>
+<div id="raceChoose"><div id="raceTiers" class="race-tiers"></div><button class="btn race-primary" id="raceFind">پیدا کردن حریف</button><p id="raceNote" class="race-note"></p></div>
+<div id="raceSearch" class="race-search race-hidden"><div class="race-spinner" aria-hidden="true"></div><h3>در جست‌وجوی حریف…</h3><div id="raceSearchTier" class="race-kicker"></div><p id="raceSearchText"></p><button class="btn g" id="raceCancel">لغو جست‌وجو</button></div>
+<div id="raceError" class="race-error" role="status" aria-live="polite"></div><button id="raceRetry" class="race-inline-btn race-hidden">تلاش دوباره</button>
+</div></div>
+<div class="ov" id="raceResult" style="z-index:12"><div class="box"><div id="raceOutcome"></div><h3 id="raceResultTitle"></h3><div id="raceResultText" style="white-space:pre-line"></div><div id="raceUnlock"></div><div id="raceAnswers"></div><div class="race-result-actions"><button class="btn" id="raceAgain">یک رقابت دیگر</button><button class="btn g" id="raceMenu">منوی اصلی</button></div></div></div>
+<div class="ov" id="raceLeave" style="z-index:13"><div class="box"><h3>از رقابت خارج می‌شوی؟</h3><p id="raceLeaveText"></p><button class="btn" id="raceLeaveStay">ادامه بازی</button><button class="btn g" id="raceLeaveConfirm">خروج از مچ</button></div></div>
 <script>
 const DICT=[...new Set("بار ابر نار ران راه ماه شاه کار دار مار دام ناز باد یاد داد ساز باز راز تار سار گاه جام نام کام بام تاب خار دان شان شاد ندا مرد سرد درد گرد برد خرد برگ نرم گرم شرم چرم خال مال حال سال دال بال نان جان کان خان هان ریز سیر شیر تیر میر دیر پیر زیر گیر نیم بیم سیم دیو نیک روز سوز دوز موش جوش نوش گوش پوش دور زور نور کور موج فوج خود بود سود دود رود شود کود مور بوم دوم سوم سبز سرخ زرد سیب سنگ رنگ دست پشت پست مست شست بست دشت کشت ستاره سیاره کتاب گلاب کباب حساب جواب سراب شراب ثواب عذاب نقاب حجاب بازار دانش دانا توانا بینا شناس خراب بهار بیمار شکار سوار دیوار دستار دسته ماست سپاس سپاه سیاه شاخه شادی مهر قهر شهر نهر ماهی راهی مرغ باغ داغ تاج تخت بخت سخت رخت لخت درخت نشان نماز نمک مداد مادر پدر برادر خواهر پسر دختر گلدان دانه خانه لانه شانه نامه ماهر کارد دارو ناهار سرباز شبنم زمان مکان جهان بهمن کودک کوه روح کمان کلید میوه انار انگور مهمان کمر کمک سفر خبر نظر ظهر عمر عدد دعا عشق شعر عطر جشن پیام سلام کلام قلم علم غم فکر ذهن ذکر کلاس معلم نگار سنگر سرنگ رسن برنا سرما گرما دریا صحرا گل دل سر شب دم نم رخ لب بر در تن مو رو دو نو رد پر پا بهار اسب گاو گوسفند ابرو دست پا چشم لاله لباس لیمو آرد سبد نخ کلاغ قناری گنجشک".split(" ").filter(w=>w.length>=3))];
 const cnt=w=>{const m={};for(const c of w)m[c]=(m[c]||0)+1;return m};
@@ -468,6 +506,372 @@ async function boot(){
  setInterval(pollSite,60000)}
 boot();
 renderHud();
+</script>
+<script>
+/* کلمه‌باز: مسابقه آنلاین واقعی و تمرین با ربات. No client-authoritative online scores. */
+const RACE_TIERS = [
+  {name:'آسان',letters:4,words:4,need:3,bot:[12,21]},
+  {name:'متوسط',letters:5,words:6,need:5,bot:[9,15]},
+  {name:'سخت',letters:6,words:8,need:7,bot:[6,11]},
+  {name:'حرفه‌ای',letters:6,words:10,need:0,bot:[4,8]}
+];
+let RACE=null, raceMode='online', raceTier=0, raceStats=[], raceRoom=null;
+let raceEpoch=0, racePollTimer=null, raceUITimer=null, raceReadyId=null;
+let raceBusy=false, raceSubmitting=false, raceConnection=false, raceOffset=0, raceGuest=false;
+let raceResultSeen=null, racePools=null, raceRequestCount=0;
+const raceBase = {submit,renderBoard,renderHud,buildWheel,usePU,leave,kick,enter,win};
+const raceNormalize = w => String(w||'').trim().replace(/ي/g,'ی').replace(/ك/g,'ک');
+function raceShuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function raceBotStats(){
+  S.raceBot=S.raceBot||{played:[0,0,0,0],wins:[0,0,0,0]};
+  const b=S.raceBot;b.played=b.played||[0,0,0,0];b.wins=b.wins||[0,0,0,0];
+  return RACE_TIERS.map((_,tier)=>({tier,played:Number(b.played[tier])||0,wins:Number(b.wins[tier])||0,
+    unlocked:tier===0||(Number(b.played[tier-1])||0)>=RACE_TIERS[tier-1].need}));
+}
+function raceSaveBot(){if(raceGuest){try{localStorage.setItem('kw_race_guest',JSON.stringify(S.raceBot))}catch{}}else save()}
+function raceBuildPools(){
+  if(racePools)return racePools;
+  const dict=[...new Set(DICT.map(raceNormalize))],alpha=[...new Set(dict.join(''))],seen=new Set(),all=[];
+  for(const s of dict.filter(w=>w.length<=6))for(const c of ['',...alpha]){
+    const l=s+c;if(l.length<4||l.length>6)continue;
+    const k=[...l].sort().join('');if(seen.has(k))continue;seen.add(k);
+    const words=dict.filter(w=>can(w,cnt(l)));
+    if(words.length>=4&&words.length<=12&&words.some(w=>w.length>=l.length-1))all.push({l:[...l],w:words});
+  }
+  racePools=RACE_TIERS.map(t=>all.filter(p=>p.l.length===t.letters&&p.w.length>=t.words));
+  return racePools;
+}
+function raceChoosePuzzle(tier){
+  const pool=raceBuildPools()[tier];if(!pool.length)throw new Error('missing_puzzles');
+  const p=pool[Math.floor(Math.random()*pool.length)];
+  const longest=p.w.slice().sort((a,b)=>b.length-a.length)[0];
+  const words=[longest,...raceShuffle(p.w.filter(w=>w!==longest)).slice(0,RACE_TIERS[tier].words-1)];
+  return {letters:raceShuffle(p.l),words:raceShuffle(words)};
+}
+function raceBotSchedule(tier,words){
+  let elapsed=0;const t=RACE_TIERS[tier];
+  return raceShuffle(words).map(word=>{
+    let seconds=t.bot[0]+Math.random()*(t.bot[1]-t.bot[0])+(word.length-3)*.8;
+    if(Math.random()<.22)seconds+=4+Math.random()*7; // Hesitation / simulated wrong attempts.
+    elapsed+=Math.round(seconds*1000);return {at:elapsed,word};
+  });
+}
+function raceMessage(error){
+  const code=error?.message||String(error||'');
+  if(/kw_race_|PGRST202|function.*not.*exist|schema cache/i.test(code))return 'بخش آنلاین هنوز روی دیتابیس نصب نشده. فایل online_migration.sql را در SQL Editor اجرا کن؛ رقابت با ربات آماده است.';
+  if(/banned/.test(code))return 'این حساب مسدود شده است.';
+  if(/maintenance/.test(code))return 'سایت در حال تعمیر است؛ کمی بعد امتحان کن.';
+  if(/locked/.test(code))return 'این سطح هنوز باز نشده است.';
+  if(/missing_puzzles/.test(code))return 'بانک کلمات این سطح نصب نشده است.';
+  if(/forbidden|JWT|session|not authenticated/i.test(code))return 'برای رقابت آنلاین دوباره وارد حساب شو.';
+  if(/not_found/.test(code))return 'این مچ دیگر در دسترس نیست؛ به بخش رقابت برگرد.';
+  return 'اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.';
+}
+async function raceRPC(name,args={}){
+  if(!sb||!PROF)throw new Error('not authenticated');
+  const control=new AbortController(),timer=setTimeout(()=>control.abort(),12000);
+  raceRequestCount++;
+  try{
+    let call=sb.rpc(name,args);if(typeof call.abortSignal==='function')call=call.abortSignal(control.signal);
+    const r=await call;if(r.error)throw r.error;if(r.data==null)throw new Error('empty response');return r.data;
+  }finally{clearTimeout(timer);raceRequestCount--}
+}
+function raceRenderTiers(){
+  const stats=raceMode==='bot'?raceBotStats():raceStats;
+  $('raceTiers').replaceChildren();
+  RACE_TIERS.forEach((t,i)=>{
+    const stat=stats.find(x=>x.tier===i)||{played:0,wins:0,unlocked:i===0};
+    const prev=stats.find(x=>x.tier===i-1),locked=!stat.unlocked;
+    const b=document.createElement('button');b.className='race-tier'+(raceTier===i&&!locked?' selected':'');
+    b.disabled=locked||raceBusy||!!raceRoom;
+    const progress=locked?Math.min(100,(Number(prev?.played)||0)/RACE_TIERS[i-1].need*100):
+      (t.need?Math.min(100,stat.played/t.need*100):100);
+    const detail=locked?`برای بازشدن: ${fa(RACE_TIERS[i-1].need)} بازی کامل در ${RACE_TIERS[i-1].name} (${fa(prev?.played||0)} انجام شده)`:
+      `${fa(t.words)} کلمه · ${fa(t.letters)} حرف · ${fa(stat.wins)} برد`;
+    b.innerHTML=`<span class="tier-badge">${fa(i+1)}</span><span class="tier-detail"><b>${t.name}</b><small>${detail}</small><span class="tier-line"><i style="width:${progress}%"></i></span></span><span class="tier-mark">${locked?'قفل':raceTier===i?'انتخاب':'باز'}</span>`;
+    b.onclick=()=>{raceTier=i;raceRenderTiers()};$('raceTiers').appendChild(b);
+  });
+  $('raceOnlineTab').classList.toggle('active',raceMode==='online');
+  $('raceBotTab').classList.toggle('active',raceMode==='bot');
+  $('raceOnlineTab').setAttribute('aria-selected',String(raceMode==='online'));
+  $('raceBotTab').setAttribute('aria-selected',String(raceMode==='bot'));
+  $('raceOnlineTab').disabled=raceBusy||!!raceRoom;$('raceBotTab').disabled=raceBusy||!!raceRoom;
+  $('raceFind').textContent=raceBusy?'در حال اتصال…':raceMode==='online'?'پیدا کردن حریف':'شروع رقابت با ربات';
+  $('raceFind').disabled=raceBusy||!!raceRoom||(raceMode==='online'&&(!PROF||!raceConnection));
+  $('raceNote').textContent=raceMode==='online'?
+    (canCheat()?'چیت‌ها طبق مجوز قبلی سایت فعال‌اند؛ HintAll را در تنظیمات روشن کن تا راهنمای رقابت استفاده شود.':'حریف هم‌سطح، کلمات یکسان و بدون محدودیت زمانی؛ چیت‌ها فقط با مجوز قبلی سایت فعال می‌شوند.'):
+    'حریف ربات است؛ با مکث و سرعت متغیر بازی می‌کند. پیشرفت ربات و آنلاین جداست؛ راهنما و چیت غیرفعال‌اند.';
+}
+async function raceOpen(mode){
+  raceEpoch++;const epoch=raceEpoch;raceStopTimers();raceClearGame();raceRoom=null;raceReadyId=null;raceResultSeen=null;
+  raceMode=mode;raceBusy=false;raceSubmitting=false;$('raceError').textContent='';
+  $('raceRetry').classList.add('race-hidden');$('raceSearch').classList.add('race-hidden');$('raceChoose').classList.remove('race-hidden');screen('raceLobby');
+  if(mode==='bot'){
+    const st=raceBotStats();if(!st[raceTier]?.unlocked)raceTier=0;raceRenderTiers();return;
+  }
+  raceConnection=false;raceBusy=true;raceRenderTiers();
+  if(!PROF){raceBusy=false;$('raceError').textContent='رقابت آنلاین به ورود حساب نیاز دارد. می‌توانی فعلاً با ربات بازی کنی.';raceRenderTiers();return}
+  try{
+    const p=await raceRPC('kw_race_profile');if(epoch!==raceEpoch)return;
+    raceStats=p.tiers;raceConnection=true;raceBusy=false;
+    if(!raceStats.find(x=>x.tier===raceTier)?.unlocked)raceTier=0;
+    raceRenderTiers();
+    if(p.active_id){const snap=await raceRPC('kw_race_state',{p_match:p.active_id});if(epoch!==raceEpoch)return;raceApplySnapshot(snap);raceSchedulePoll()}
+  }catch(e){if(epoch!==raceEpoch)return;raceBusy=false;$('raceError').textContent=raceMessage(e);raceRenderTiers();$('raceRetry').classList.remove('race-hidden')}
+}
+function raceStopTimers(){clearTimeout(racePollTimer);clearInterval(raceUITimer);racePollTimer=raceUITimer=null}
+function raceClearGame(){
+  RACE=null;raceSubmitting=false;winning=false;drag=false;sel=[];$('raceHud').style.display='none';$('raceGate').style.display='none';
+  $('raceResult').style.display='none';$('raceLeave').style.display='none';document.body.classList.remove('race-playing','race-cheat');
+  $('shf').disabled=false;M='lvl';
+}
+function raceSchedulePoll(delay=1500){
+  clearTimeout(racePollTimer);
+  if(raceMode!=='online'||!raceRoom||!['waiting','ready','playing'].includes(raceRoom.status))return;
+  const epoch=raceEpoch,id=raceRoom.id;
+  racePollTimer=setTimeout(async()=>{
+    if(epoch!==raceEpoch)return;
+    try{
+      const snap=await raceRPC('kw_race_state',{p_match:id});if(epoch!==raceEpoch)return;
+      raceConnection=true;$('raceError').textContent='';raceApplySnapshot(snap);raceSchedulePoll();
+    }catch(e){
+      if(epoch!==raceEpoch)return;raceConnection=false;$('raceError').textContent=raceMessage(e);
+      if(RACE)$('raceLive').textContent='اتصال قطع است؛ کلمه‌ها تا اتصال مجدد ثبت نمی‌شوند. تلاش دوباره…';
+      if(/banned|forbidden|not_found/.test(e.message||'')){raceStopTimers();if(RACE)raceShowUnavailable(raceMessage(e));return}
+      raceSchedulePoll(3500);
+    }
+  },delay);
+}
+function raceShowUnavailable(text){$('raceGate').style.display='flex';$('raceGateCount').textContent='اتصال';$('raceGateText').textContent=text;$('raceGateNote').textContent='می‌توانی برگردی و دوباره تلاش کنی.'}
+function raceApplySnapshot(snap){
+  if(raceRoom?.id===snap.id&&Number(snap.revision)<Number(raceRoom.revision))return;
+  raceRoom=snap;raceOffset=Date.parse(snap.server_now)-Date.now();raceStats=snap.tiers||raceStats;
+  raceConnection=true;
+  if(snap.status==='waiting'){
+    $('raceChoose').classList.add('race-hidden');$('raceSearch').classList.remove('race-hidden');
+    $('raceSearchTier').textContent=RACE_TIERS[snap.tier].name+' · '+fa(RACE_TIERS[snap.tier].words)+' کلمه';
+    $('raceSearchText').textContent='فقط یک بازیکن واقعی هم‌سطح وارد مچ می‌شود. اگر کسی آنلاین نباشد، می‌توانی لغو کنی و با ربات بازی کنی.';
+    raceRenderTiers();screen('raceLobby');return;
+  }
+  if(snap.status==='cancelled'){
+    raceStopTimers();raceRoom=null;raceClearGame();$('raceSearch').classList.add('race-hidden');$('raceChoose').classList.remove('race-hidden');
+    $('raceError').textContent='جست‌وجو یا مچ قبلی بسته شد؛ می‌توانی دوباره حریف پیدا کنی.';raceBusy=false;raceRenderTiers();screen('raceLobby');return;
+  }
+  if(!RACE||RACE.id!==snap.id){
+    if(!snap.puzzle)return;
+    RACE={id:snap.id,mode:'online',tier:snap.tier,puzzle:snap.puzzle,found:snap.found||[],status:snap.status,startedAt:0};
+    raceBeginBoard();raceUITimer=setInterval(raceTick,200);
+  }
+  RACE.found=snap.found||[];RACE.status=snap.status;RACE.puzzle=snap.puzzle;RACE.startedAt=Date.parse(snap.started_at)||0;
+  renderBoard();renderHud();raceTick();
+  if(snap.status==='ready'&&!snap.me.ready&&raceReadyId!==snap.id){
+    const epoch=raceEpoch;raceReadyId=snap.id;
+    raceRPC('kw_race_ready',{p_match:snap.id}).then(next=>{if(epoch===raceEpoch)raceApplySnapshot(next)})
+      .catch(e=>{if(epoch!==raceEpoch)return;raceReadyId=null;raceConnection=false;$('raceLive').textContent=raceMessage(e)});
+  }
+  if(snap.status==='finished')raceFinishOnline(snap);
+}
+function raceBeginBoard(){
+  clearInterval(tint);tint=null;TA=null;M='race';winning=false;hp={};sel=[];drag=false;
+  CL={l:RACE.puzzle.letters.slice(),w:[]};letters=raceShuffle(CL.l);$('boss').style.display='none';
+  $('win').style.display='none';$('raceHud').style.display='block';document.body.classList.add('race-playing');raceShowHintCheat();
+  buildWheel();renderBoard();renderHud();showCur();trail();screen('game');
+}
+function raceClock(){return Date.now()+(RACE?.mode==='online'?raceOffset:0)}
+function raceCanInput(){return !!RACE&&RACE.status==='playing'&&raceClock()>=RACE.startedAt&&(RACE.mode==='bot'||raceConnection)}
+function raceTick(){
+  if(!RACE)return;
+  if(RACE.mode==='bot'&&RACE.status==='playing'&&Date.now()>=RACE.startedAt){
+    const elapsed=Date.now()-RACE.startedAt,old=RACE.opponentCount;
+    RACE.opponentCount=RACE.plan.filter(p=>p.at<=elapsed).length;
+    if(RACE.opponentCount!==old)renderHud();
+    if(RACE.opponentCount>=RACE.puzzle.total){raceFinishBot(false);return}
+  }
+  const active=RACE.status==='playing',left=RACE.startedAt-raceClock();
+  const gate=(RACE.status==='ready'||(active&&left>0));
+  $('raceGate').style.display=gate?'flex':'none';
+  if(gate){
+    $('raceGateCount').textContent=left>0?fa(Math.max(1,Math.ceil(left/1000))):'آماده';
+    $('raceGateText').textContent=left>0?'حروف و کلمات یکسان؛ رقابت تا پیدا کردن آخرین کلمه ادامه دارد.':'حریف پیدا شد؛ منتظر آماده‌شدن هر دو بازیکن هستیم.';
+    $('raceGateNote').textContent=raceMode==='online'&&canCheat()&&S.hintAll?'بدون محدودیت زمانی · HintAll فعال':'بدون محدودیت زمانی';
+  }
+  $('shf').disabled=!raceCanInput();
+  if(active&&!gate&&raceConnection){$('raceLive').textContent=RACE.mode==='bot'?
+    (RACE.opponentCount?'ربات با سرعت متغیر در حال پیدا کردن کلمات است.':'ربات در حال فکر کردن است…'):
+    (raceRoom?.opponent?.online?'هرکس همه کلمه‌ها را زودتر پیدا کند برنده است.':'ارتباط حریف قطع شده؛ فرصت اتصال دوباره دارد.');
+  }
+}
+function raceStartBot(){
+  if(!raceBotStats()[raceTier].unlocked)return;
+  raceEpoch++;raceStopTimers();raceClearGame();raceRoom=null;raceResultSeen=null;raceConnection=true;
+  const p=raceChoosePuzzle(raceTier),startedAt=Date.now()+3000;
+  const id=(globalThis.crypto?.randomUUID?.()||'bot-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+  RACE={id,mode:'bot',tier:raceTier,status:'playing',startedAt,puzzle:{letters:p.letters,
+    slots:p.words.map((w,id)=>({id,length:w.length})),total:p.words.length},words:p.words,found:[],opponentCount:0,plan:raceBotSchedule(raceTier,p.words)};
+  raceBeginBoard();raceUITimer=setInterval(raceTick,200);raceTick();
+}
+async function raceFind(){
+  if(raceBusy||raceRoom)return;
+  $('raceError').textContent='';$('raceRetry').classList.add('race-hidden');
+  if(raceMode==='bot'){try{raceStartBot()}catch(e){$('raceError').textContent=raceMessage(e)}return}
+  if(!PROF)return raceOpen('online');
+  const epoch=raceEpoch;raceBusy=true;raceRenderTiers();
+  try{const snap=await raceRPC('kw_race_join',{p_tier:raceTier});if(epoch!==raceEpoch)return;
+    raceBusy=false;raceApplySnapshot(snap);raceSchedulePoll();
+  }catch(e){if(epoch!==raceEpoch)return;raceBusy=false;raceConnection=false;$('raceError').textContent=raceMessage(e);$('raceRetry').classList.remove('race-hidden');raceRenderTiers()}
+}
+renderBoard=function(){
+  if(!RACE)return raceBase.renderBoard();
+  $('board').replaceChildren();
+  const found=new Map(RACE.found.map(x=>[x.slot,x.word]));
+  RACE.puzzle.slots.slice().sort((a,b)=>a.length-b.length||a.id-b.id).forEach(slot=>{
+    const w=found.get(slot.id),row=document.createElement('div');row.className='word'+(w?' f':'');
+    for(let i=0;i<slot.length;i++){const tile=document.createElement('div');tile.className='t';tile.textContent=w?.[i]||'';tile.style.animationDelay=(i*60)+'ms';row.appendChild(tile)}
+    $('board').appendChild(row);
+  });
+};
+renderHud=function(){
+  if(!RACE)return raceBase.renderHud();
+  const tier=RACE_TIERS[RACE.tier],total=RACE.puzzle.total;
+  $('lv').textContent=tier.name+' · '+(RACE.mode==='online'?'آنلاین':'ربات');
+  document.querySelectorAll('#game .cn').forEach(e=>e.textContent='بدون تایمر');
+  const opp=RACE.mode==='online'?raceRoom?.opponent:{name:'ربات '+tier.name,count:RACE.opponentCount};
+  $('raceMe').textContent=PROF?.username||'شما';$('raceThem').textContent=opp?.name||'حریف';
+  $('raceMeCount').textContent=fa(RACE.found.length)+' / '+fa(total);$('raceThemCount').textContent=fa(opp?.count||0)+' / '+fa(total);
+  $('raceMeBar').style.width=(RACE.found.length/total*100)+'%';$('raceThemBar').style.width=((opp?.count||0)/total*100)+'%';
+};
+buildWheel=function(){raceBase.buildWheel();if(RACE)letters.forEach((_,i)=>{
+  $('l'+i).style.left=((pos[i][0]-28)/280*100)+'%';$('l'+i).style.top=((pos[i][1]-28)/280*100)+'%';
+})};
+submit=function(w){if(RACE){raceSubmit(w);return}return raceBase.submit(w)};
+function raceHasHintCheat(){return !!(RACE?.mode==='online'&&PROF&&canCheat()&&S.hintAll)}
+function raceShowHintCheat(){document.body.classList.toggle('race-cheat',raceHasHintCheat())}
+async function raceCheatHint(){
+  if(!raceCanInput())return msg('هنوز رقابت شروع نشده');
+  if(raceSubmitting)return msg('یک لحظه صبر کن');
+  const inv=(S.pu?.hint||0)>0;if(!inv&&S.coins<PU.hint)return msg('سکه کافی نیست');
+  const epoch=raceEpoch,id=RACE.id;
+  try{
+    const answers=await raceRPC('kw_race_cheat_words',{p_match:id});
+    if(epoch!==raceEpoch||RACE?.id!==id)return;
+    const word=answers.find(w=>!RACE.found.some(x=>x.word===w));
+    if(!word)return msg('همه کلمه‌ها پیدا شده‌اند');
+    const accepted=await raceSubmit(word);
+    if(!accepted||epoch!==raceEpoch||RACE?.id!==id)return;
+    if(inv)S.pu.hint--;else S.coins-=PU.hint;
+    S.hints++;raceBase.renderHud();save();raceShowHintCheat();
+  }catch(e){if(epoch!==raceEpoch)return;msg(/locked|forbidden/.test(e.message||'')?'چیت طبق تنظیمات فعلی مجاز نیست':raceMessage(e))}
+}
+usePU=function(k){if(RACE){if(k==='hint'&&raceHasHintCheat())return raceCheatHint();return msg('راهنما طبق مجوز فعلی در دسترس نیست')}return raceBase.usePU(k)};
+win=function(){if(RACE||raceRoom||$('raceLobby').classList.contains('on'))return;return raceBase.win()};
+for(const k in PI)$(PI[k]).onclick=()=>usePU(k);
+// Don't begin a gesture before both players are ready / after a result.
+ww.addEventListener('pointerdown',e=>{if(RACE&&!raceCanInput()){e.preventDefault();e.stopImmediatePropagation()}},true);
+async function raceSubmit(raw){
+  const word=raceNormalize(raw),c=$('curin');if(word.length<3)return;
+  if(!raceCanInput()){msg(raceConnection?'هنوز رقابت شروع نشده':'اتصال قطع است؛ منتظر اتصال دوباره بمان');return}
+  if(raceSubmitting){msg('کلمه قبلی در حال ثبت است');return}
+  if(RACE.found.some(x=>x.word===word)){c.className='on bad';sfx.bad();msg('قبلاً پیدا کردی');return}
+  if(RACE.mode==='bot'){
+    raceTick();if(!RACE||RACE.status!=='playing')return;
+    const slot=RACE.words.indexOf(word);
+    if(slot<0){c.className='on bad';sfx.bad();return}
+    RACE.found.push({slot,word});c.className='on good';sfx.good();fx();renderBoard();renderHud();
+    if(RACE.found.length===RACE.puzzle.total)raceFinishBot(true);return;
+  }
+  const epoch=raceEpoch,id=RACE.id;raceSubmitting=true;c.textContent=word;c.className='on';
+  try{
+    const r=await raceRPC('kw_race_submit',{p_match:id,p_word:word});if(epoch!==raceEpoch||RACE?.id!==id)return;
+    raceConnection=true;raceApplySnapshot(r.snapshot);
+    if(r.ok&&r.code==='accepted'){c.className='on good';sfx.good();fx();return true}
+    else if(r.code==='duplicate'){msg('قبلاً ثبت شده');c.className='on bad'}
+    else if(r.code==='too_fast'){msg('یک لحظه مکث کن و دوباره کلمه را بفرست');c.className='on bad'}
+    else if(r.code==='invalid'){c.className='on bad';sfx.bad()}
+    else if(r.code==='not_started')msg('هنوز رقابت شروع نشده');
+    return false;
+  }catch(e){if(epoch!==raceEpoch)return;c.className='on bad';msg('ثبت نشد؛ پس از اتصال دوباره امتحان کن');$('raceLive').textContent=raceMessage(e)}
+  finally{if(epoch===raceEpoch)raceSubmitting=false}
+}
+function raceProgressText(tier,stats){
+  const stat=stats.find(x=>x.tier===tier)||{played:0};const t=RACE_TIERS[tier];
+  if(!t.need)return 'همه سطح‌ها باز شده‌اند. رقابت حرفه‌ای ادامه دارد.';
+  const left=Math.max(0,t.need-stat.played);
+  return left?`${fa(left)} بازی کامل دیگر در ${t.name} تا بازشدن ${RACE_TIERS[tier+1].name}.`:`سطح ${RACE_TIERS[tier+1].name} باز است.`;
+}
+function raceResult(won,reason,stats,answers){
+  if(!RACE||raceResultSeen===RACE.id)return;raceResultSeen=RACE.id;winning=true;drag=false;sel=[];trail();raceStopTimers();
+  $('raceGate').style.display='none';$('shf').disabled=true;
+  $('raceOutcome').textContent=won?'بردی!':reason==='cancelled'?'پایان':'این بار حریف برد';
+  $('raceResultTitle').textContent=won?'آخرین کلمه را زودتر پیدا کردی':'یک رقابت تازه در انتظار توست';
+  if(reason==='forfeit'){$('raceResultTitle').textContent=won?'حریف از مچ خارج شد':'از مچ خارج شدی'}
+  if(reason==='disconnect'){$('raceResultTitle').textContent=won?'حریف دوباره متصل نشد':'فرصت اتصال مجدد تمام شد'}
+  const opponentCount=RACE.mode==='bot'?RACE.opponentCount:raceRoom?.opponent?.count||0;
+  $('raceResultText').textContent=`کلمات شما: ${fa(RACE.found.length)} از ${fa(RACE.puzzle.total)} · حریف: ${fa(opponentCount)}\n`+
+    (reason==='completed'?'بازی کامل برای بازشدن سطح ثبت می‌شود؛ در صورت پیدا کردن حداقل یک کلمه.':'خروج و قطع ارتباط برای بازشدن سطح امتیاز نمی‌دهند.');
+  $('raceUnlock').textContent=raceProgressText(RACE.tier,stats);
+  $('raceAnswers').textContent=answers?.length?'کلمات این مچ: '+answers.join('، '):'';
+  $('raceResult').style.display='flex';if(won)sfx.win();else sfx.bad();
+}
+function raceFinishOnline(snap){
+  if(!RACE)return;RACE.status='finished';raceResult(snap.winner_id===PROF?.id,snap.reason||'completed',snap.tiers||raceStats,snap.answers);
+}
+function raceFinishBot(won){
+  if(!RACE||RACE.status==='finished')return;
+  RACE.status='finished';const tier=RACE.tier;raceBotStats();
+  if(RACE.found.length>0){S.raceBot.played[tier]=(S.raceBot.played[tier]||0)+1;if(won)S.raceBot.wins[tier]=(S.raceBot.wins[tier]||0)+1;raceSaveBot()}
+  raceResult(won,'completed',raceBotStats(),RACE.words);
+}
+function raceAskLeave(){
+  if(RACE?.status==='finished'){raceBackLobby();return}
+  if(RACE||raceRoom){$('raceLeaveText').textContent=raceRoom?.status==='waiting'?'جست‌وجوی حریف لغو می‌شود.':
+    'با خروج، این مچ به نفع حریف تمام می‌شود و برای بازشدن سطح ثبت نمی‌شود. اگر اینترنت قطع شده باشد، خروج تا اتصال دوباره یا پایان فرصت اتصال مجدد قطعی نیست.';
+    $('raceLeave').style.display='flex';return}
+  raceExitMenu();
+}
+async function raceCancelRoom(){
+  if(raceBusy)return;const epoch=raceEpoch;raceBusy=true;$('raceLeaveConfirm').disabled=true;$('raceCancel').disabled=true;
+  try{
+    if(raceMode==='online'&&raceRoom){await raceRPC('kw_race_leave',{p_match:raceRoom.id});if(epoch!==raceEpoch)return}
+    raceEpoch++;raceStopTimers();raceRoom=null;raceReadyId=null;raceBusy=false;raceClearGame();
+    $('raceSearch').classList.add('race-hidden');$('raceChoose').classList.remove('race-hidden');$('raceError').textContent='';screen('raceLobby');raceRenderTiers();
+  }catch(e){if(epoch!==raceEpoch)return;raceBusy=false;$('raceLeave').style.display='none';$('raceError').textContent=raceMessage(e);
+    if(RACE)$('raceLive').textContent='خروج هنوز ثبت نشده؛ ارتباط را بررسی کن و دوباره تلاش کن.';
+    raceSchedulePoll();
+  }finally{$('raceLeaveConfirm').disabled=false;$('raceCancel').disabled=false}
+}
+function raceBackLobby(){const mode=RACE?.mode||raceMode;raceTier=RACE?.tier??raceTier;raceOpen(mode)}
+function raceExitMenu(){
+  raceEpoch++;raceStopTimers();raceRoom=null;raceBusy=false;raceClearGame();
+  if(raceGuest){raceGuest=false;$('auth').style.display='flex'}screen('menu');raceBase.renderHud();
+}
+async function raceAbandon(){
+  const id=raceRoom?.id;if(id&&raceMode==='online'&&['waiting','ready','playing'].includes(raceRoom.status)){
+    try{await raceRPC('kw_race_leave',{p_match:id})}catch{/* Server disconnect grace handles unreachable clients. */}
+  }
+  raceEpoch++;raceStopTimers();raceRoom=null;raceClearGame();
+}
+leave=function(){if(RACE||raceRoom)return raceAskLeave();return raceBase.leave()};$('back').onclick=leave;
+enter=async function(){if(raceGuest)return;await raceAbandon();return raceBase.enter()};
+kick=async function(message){await raceAbandon();raceGuest=false;return raceBase.kick(message)};
+$('mout').onclick=async()=>{await raceAbandon();await pushCloud();clearTimeout(ct);if(sb)await sb.auth.signOut();PROF=null;raceGuest=false;S=DEFAULT_S();normalize();showAuth()};
+$('monline').onclick=()=>raceOpen('online');$('mbot').onclick=()=>raceOpen('bot');
+$('raceLobbyBack').onclick=raceAskLeave;$('raceOnlineTab').onclick=()=>raceOpen('online');$('raceBotTab').onclick=()=>raceOpen('bot');
+$('raceFind').onclick=raceFind;$('raceRetry').onclick=()=>{$('raceRetry').classList.add('race-hidden');raceOpen(raceMode)};
+$('raceCancel').onclick=raceCancelRoom;$('raceGateLeave').onclick=raceAskLeave;
+$('raceAgain').onclick=raceBackLobby;$('raceMenu').onclick=raceExitMenu;
+$('raceLeaveConfirm').onclick=raceCancelRoom;$('raceLeaveStay').onclick=()=>{$('raceLeave').style.display='none'};
+$('raceGuest').onclick=()=>{
+  raceGuest=true;PROF=null;S=DEFAULT_S();normalize();
+  try{S.raceBot=JSON.parse(localStorage.getItem('kw_race_guest')||'null')}catch{};
+  $('auth').style.display='none';raceOpen('bot');
+};
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&raceRoom&&raceMode==='online')raceSchedulePoll(0);
+  if(!document.hidden&&RACE?.mode==='bot')raceTick();
+});
+window.addEventListener('online',()=>{if(raceRoom&&raceMode==='online')raceSchedulePoll(0)});
+// A normal page refresh resumes through kw_race_profile; do not forfeit in beforeunload.
+
 </script>
 </body>
 </html>
