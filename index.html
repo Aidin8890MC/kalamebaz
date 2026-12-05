@@ -417,7 +417,7 @@ async function doAuth(reg){const u=$("au").value.trim(),p=$("ap").value,m=$("ams
  if(p.length<6)return m.textContent="رمز حداقل ۶ حرف باشد";
  m.textContent="...";
  const r=reg?await sb.auth.signUp({email:mail(u),password:p,options:{data:{username:u}}}):await sb.auth.signInWithPassword({email:mail(u),password:p});
- if(r.error)return m.textContent=reg?"ساخت حساب ممکن نشد (نام تکراری یا نامعتبر)":"نام کاربری یا رمز اشتباه است";
+ if(r.error){const e=r.error.message||String(r.error);return m.textContent=(reg?"ساخت حساب ممکن نشد: ":"ورود ممکن نشد: ")+e}
  if(!r.data.session)return m.textContent="در Supabase گزینه‌ی تایید ایمیل را خاموش کن";
  await enter()}
 $("alogin").onclick=()=>doAuth(false);$("areg").onclick=()=>doAuth(true);
